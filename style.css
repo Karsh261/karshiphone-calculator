@@ -1,0 +1,65 @@
+*{
+ box-sizing:border-box;
+ font-family:Roboto,system-ui,sans-serif;
+ -webkit-tap-highlight-color:transparent;
+}
+
+body{
+ margin:0;
+ background:#121212;
+ height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.calculator{width:360px;}
+
+.display{
+ padding:24px;
+ text-align:right;
+}
+
+#expression{color:#9aa0a6;font-size:18px;min-height:22px;}
+#result{color:#f28b82;font-size:44px;}
+.fraction,.repeat{color:#9aa0a6;font-size:15px;margin-top:3px;}
+
+.keys{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+}
+
+button{
+ height:72px;
+ font-size:22px;
+ border:none;
+ background:#1f1f1f;
+ color:white;
+ position:relative;
+ overflow:hidden;
+}
+
+button:active{background:#2a2a2a;}
+
+.func,.op{color:#8ab4f8;}
+.equals{background:#8ab4f8;color:black;}
+.zero{grid-column:span 2;}
+
+/* Material ripple */
+button::after{
+ content:"";
+ position:absolute;
+ width:120px;
+ height:120px;
+ background:rgba(255,255,255,0.25);
+ border-radius:50%;
+ transform:scale(0);
+ opacity:0;
+ pointer-events:none;
+}
+
+button:active::after{
+ transform:scale(1);
+ opacity:1;
+ transition:transform .3s,opacity .4s;
+}
